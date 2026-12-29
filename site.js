@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s);
 const projects = [
   {
-    title:['仁武國小附設幼兒園','Renwu Elementary School Kindergarten'],
+    slug:'renwu',title:['仁武國小附設幼兒園','Renwu Elementary School Kindergarten'],
     place:['高雄','Kaohsiung'],
     type:['外園地坪與圍牆改善','Playground and perimeter wall'],
     text:['從街道望向園內，圍牆的高度隨著曲線起伏。大小不一的圓孔開在不同高度，讓孩子能從自己的視線看出去。牆內側的地坪也跟著起伏，色帶一路延伸到遊具與樹下的座椅。','A gently undulating wall follows the street. Round openings at different heights give children their own views out. Inside, the ground echoes the rise and fall of the wall, with bands of colour leading to the playground and a shaded seat beneath the tree.'],
@@ -15,7 +15,7 @@ const projects = [
     ]
   },
   {
-    title:['來義鄉立幼兒園','Laiyi Township Kindergarten'],
+    slug:'laiyi',title:['來義鄉立幼兒園','Laiyi Township Kindergarten'],
     place:['屏東','Pingtung'],
     type:['園舍與戶外空間改善','Building and courtyard improvements'],
     text:['兩翼園舍圍出一座面向街角的前庭。提案以橘紅色門扇標出入口，從這裡往內，彩色鋪面把球場、遊具和教室前的走廊連在一起。沿著外牆，直立格柵在走廊和街道之間留出一道半開放的邊界。','Two wings frame a courtyard facing the street corner. A rust-coloured gate marks the entrance. Beyond it, coloured paving connects the court, play equipment and classroom verandas. Vertical fins form a partly open screen between the corridor and the street.'],
@@ -26,20 +26,141 @@ const projects = [
       ['room','室內天花與照明配置','Ceiling and lighting layout'],
       ['screen','走廊外側的垂直格柵','Vertical fins along the corridor']
     ]
+  },
+  {
+    "slug": "horie",
+    "title": [
+      "鹽埕堀江意象更新",
+      "Horie Market, Yancheng"
+    ],
+    "place": [
+      "高雄",
+      "Kaohsiung"
+    ],
+    "type": [
+      "商場入口與街區識別",
+      "Market entrances and wayfinding"
+    ],
+    "competition": true,
+    "text": [
+      "在鹽埕的街角，堀江商場的入口夾在招牌與騎樓之間。提案從兩種距離來看入口。遠處可以讀到橫跨街口的商場名稱，走近後，柱側的直式燈箱則為沿街步行的人指路。圓角長牌和分格字箱是兩種不同的入口構想。",
+      "The entrances to Horie Market sit among shop signs and arcades in Yancheng. An overhead sign identifies the market from a distance. At walking pace, vertical light boxes on the columns mark the turn into the lane. Two studies explore a single rounded panel and a series of individual letter boxes."
+    ],
+    "images": [
+      [
+        "market-1",
+        "堀江商場入口夜景示意",
+        "A night view of the proposed entrance"
+      ],
+      [
+        "market-2",
+        "圓角橫牌與柱側燈箱",
+        "Rounded sign and vertical light boxes"
+      ],
+      [
+        "market-3",
+        "分格字箱入口方案",
+        "Entrance study with individual letter boxes"
+      ]
+    ]
+  },
+  {
+    "slug": "community",
+    "title": [
+      "千歲、鳳南、千北、立德聯合里活動中心",
+      "Joint Community Center, Sanmin"
+    ],
+    "short": [
+      "三民區聯合里活動中心",
+      "Sanmin Community Center"
+    ],
+    "place": [
+      "高雄",
+      "Kaohsiung"
+    ],
+    "type": [
+      "屋頂與外牆修繕",
+      "Roof and facade renovation"
+    ],
+    "competition": true,
+    "text": [
+      "沿著巷道走近活動中心，最先看見的是突出街屋的白色山牆。提案將既有窗戶以陶紅色框在一起，保留牆面轉折處的白色，讓整排窗戶從街角一路延伸到正面。屋頂小屋的紅色金屬斜面也呼應了立面的用色。",
+      "A white gable rises above the neighbouring buildings on the approach to the community center. The proposal groups the existing windows within terracotta-coloured frames, leaving the corners white. Red metal roofing over the rooftop enclosure echoes the colour of the facade."
+    ],
+    "images": [
+      [
+        "hall-2",
+        "巷道望向活動中心的外牆提案",
+        "Proposed facade seen from the lane"
+      ],
+      [
+        "hall-1",
+        "正立面色彩計畫",
+        "Colour study for the front elevation"
+      ],
+      [
+        "hall-3",
+        "屋頂小屋金屬斜面修繕示意",
+        "Proposed sloping metal roof"
+      ]
+    ]
+  },
+  {
+    "slug": "arts",
+    "title": [
+      "國立高雄師範大學藝術學院空間改造",
+      "College of the Arts, National Kaohsiung Normal University"
+    ],
+    "short": [
+      "高師大藝術學院",
+      "NKNU College of the Arts"
+    ],
+    "place": [
+      "高雄",
+      "Kaohsiung"
+    ],
+    "type": [
+      "中央廣場與戶外展演舞台",
+      "Central plaza and outdoor stage"
+    ],
+    "competition": true,
+    "text": [
+      "從藝術學院入口沿步道走進中央廣場，一座略微抬高的長方形舞台位在視線正前方。提案讓舞台四面都能被看見，觀眾可以依展演方式選擇觀看的位置。樹皮、透水碎石與草地依次圍繞平台，界定表演和停留的範圍。",
+      "A path from the college entrance leads to a low rectangular stage in the central plaza. The platform is visible from all four sides, giving audiences a choice of viewpoints for each performance. Bands of bark, permeable gravel and grass define the edges of the stage and the space around it."
+    ],
+    "images": [
+      [
+        "arts-1",
+        "中央廣場戶外展演舞台",
+        "Outdoor stage in the central plaza"
+      ],
+      [
+        "arts-2",
+        "舞台與入口步道配置",
+        "Stage and approach path"
+      ],
+      [
+        "arts-4",
+        "平台、樹皮及透水碎石的交界",
+        "The edge of the stage, bark and permeable gravel"
+      ]
+    ]
   }
 ];
-const slides = [[0,1,'55%'],[1,1,'50%'],[0,2,'64%'],[1,3,'50%']];
+const slides = [[0,1,'55%'],[1,1,'50%'],[2,0,'50%'],[3,0,'37%'],[4,0,'48%']];
 let lang=0, current=0, active=0, request=0;
 const tr = pair => pair[lang];
 const src = item => 'assets/'+item[0]+'.webp';
-const facts = p => [tr(p.place), '2026', tr(p.type),tr(['設計提案','Design proposal'])].join(' · ');
+const statusText = p => p.competition ? tr(['競圖提案（未得標）','Competition entry · Not selected']) : tr(['執行中','In progress']);
+const facts = p => [tr(p.place), '2026', tr(p.type),statusText(p)].join(' · ');
 const header=$('header'), dialog=$('dialog'), stage=$('.stage');
 const labels=[...document.querySelectorAll('[data-en]')];
 labels.forEach(el=>el.dataset.zh=el.textContent);
 function caption(){
   const [id,img]=slides[current], p=projects[id];
   $('#place').textContent=tr(p.place);
-  $('h1').textContent=tr(p.title);
+  $('h1').textContent=tr(p.short||p.title);
+  $('#stageLabel').textContent=statusText(p);
   $('#number').textContent=String(current+1).padStart(2,'0');
   $('.track b').style.width=(current+1)*100/slides.length+'%';
   stage.firstElementChild.alt=p.images[img][lang+1];
@@ -74,17 +195,96 @@ $('#home').addEventListener('touchend',e=>{
   start=null;
 },{passive:true});
 function cards(){
-  $('.projects').replaceChildren(...projects.map((p,i)=>{
-    const btn=document.createElement('button');
+  $('#ongoing').replaceChildren();
+  $('#entries').replaceChildren();
+  projects.forEach((p,i)=>{
+    const btn=document.createElement('a');
     btn.className='project';
+    btn.href='#project-'+p.slug;
     btn.innerHTML='<span class="frame"><img loading="lazy" alt="" src="'+src(p.images[0])+'"></span>'+
-    '<span class="projectTitle">'+tr(p.title)+'<svg class="upRight"><use href="#arr"/></svg></span><p>'+facts(p)+'</p>';
-    btn.onclick=()=>show(i);
-    return btn;
-  }));
+      '<span class="projectTitle">'+tr(p.short||p.title)+'<svg class="upRight"><use href="#arr"/></svg></span>'+
+      '<span class="summary">'+[tr(p.place),'2026',tr(p.type)].join(' · ')+'</span>'+
+      '<span class="state">'+(p.competition?tr(['未得標','Not selected']):statusText(p))+'</span>';
+    btn.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();show(i);
+    };
+    $(p.competition?'#entries':'#ongoing').append(btn);
+  });
 }
+const projectHash=id=>'#project-'+projects[id].slug;
+function syncProject(){
+  const i=projects.findIndex((p,id)=>location.hash===projectHash(id));
+  if(i>=0)show(i);
+  else if(dialog.open)dialog.close();
+}
+function restoreHash(){
+  if(location.hash===projectHash(active)){
+    history.replaceState(null,'',returnHash||location.pathname+location.search);
+  }
+}
+let returnHash='',shareTimer;
+async function copyProject(){
+  try{
+    await navigator.clipboard.writeText(location.href);
+    $('#copyLink').textContent=tr(['已複製','Copied']);
+  }catch{
+    window.prompt(tr(['複製作品連結','Copy project link']),location.href);
+  }
+  clearTimeout(shareTimer);
+  shareTimer=setTimeout(()=>$('#copyLink').textContent=tr(['複製作品連結','Copy project link']),2200);
+}
+$('#copyLink').onclick=copyProject;
+window.addEventListener('hashchange',syncProject);
+dialog.addEventListener('close',restoreHash);
+const filmDurations=['1:08','1:39','1:39','1:20','1:24'];
+function stopFilm(){
+  const film=$('#film video');
+  if(film){
+    film.pause();
+    film.removeAttribute('src');
+    film.load();
+  }
+  $('#film').replaceChildren();
+}
+function buildFilm(p,id){
+  stopFilm();
+  const mount=$('#film');
+  const start=document.createElement('button');
+  start.className='poster';
+  const still=src(p.images[[2,1,0,0,1][id]]);
+  start.setAttribute('aria-label',tr(['播放作品影片','Play project film'])+' '+tr(p.title));
+  start.innerHTML='<img alt="" src="'+still+'"><span class="playIcon" aria-hidden="true"></span><span class="filmLabel">'+tr(['作品影片','Project film'])+'　'+filmDurations[id]+'</span>';
+  start.onclick=()=>{
+    const video=document.createElement('video');
+    video.playsInline=true;
+    video.controls=true;
+    video.poster=still;
+    video.preload='none';
+    video.setAttribute('aria-label',tr(p.title));
+    video.src='assets/'+p.slug+'.mp4';
+    video.addEventListener('error',()=>{
+      if(!video.isConnected||!video.hasAttribute('src'))return;
+      const a=document.createElement('a');
+      a.className='filmLink';
+      a.href=video.src;
+      a.textContent=tr(['直接開啟影片','Open video']);
+      mount.replaceChildren(a);
+    });
+    mount.replaceChildren(video);
+    video.focus({preventScroll:true});
+    video.play().catch(()=>{ /* A manual play button remains available. */ });
+  };
+  mount.replaceChildren(start);
+}
+dialog.addEventListener('close',stopFilm);
 function show(id){
+  if(!dialog.open)returnHash=location.hash.startsWith('#project-')?'':location.hash;
+  if(location.hash!==projectHash(id))history.replaceState(null,'',projectHash(id));
+  clearTimeout(shareTimer);
+  $('#copyLink').textContent=tr(['複製作品連結','Copy project link']);
   active=id;
+  buildFilm(projects[id],id);
   const p=projects[id];
   $('#projectName').textContent=tr(p.title);
   $('.facts').textContent=facts(p);
@@ -93,7 +293,7 @@ function show(id){
     const figure=document.createElement('figure'), image=new Image(), label=document.createElement('figcaption');
     image.loading=i?'lazy':'eager';
     image.src=src([key]); image.alt=label.textContent=tr([zh,en]);
-    image.style.aspectRatio=id?'4960/3507':'16/9';
+    image.style.aspectRatio='auto '+(['16/9','4960/3507','16/9','4/3','16/9'][id]);
     figure.append(image,label);
     return figure;
   }));
@@ -141,6 +341,6 @@ $('.lang').onclick=()=>{
   cards();caption();
 };
 stage.firstElementChild.style.objectPosition=slides[0][2]+' center';
-cards();caption();sticky();
+cards();caption();sticky();syncProject();
 
 

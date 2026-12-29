@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#21314a">
-<meta name="description" content="南岸建築師事務所位於高雄，從事建築設計、景觀規劃、既有空間改造與室內裝修。瀏覽仁武國小附設幼兒園與來義鄉立幼兒園的設計提案。">
+<meta name="description" content="南岸建築師事務所位於高雄，從事建築設計、景觀規劃、既有空間改造與室內裝修。瀏覽仁武、來義兩件執行中案件，以及鹽埕堀江、聯合里活動中心與高師大藝術學院的競圖提案。">
 <title>南岸建築師事務所</title>
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="南岸建築師事務所">
 <meta property="og:title" content="南岸建築師事務所">
-<meta property="og:description" content="從仁武到來義，看看南岸如何用圍牆、樹蔭與遊戲地景，改造孩子每天走過的校園。">
+<meta property="og:description" content="從高雄、屏東的幼兒園到鹽埕堀江的街角，瀏覽南岸執行中的作品與競圖提案。">
 <meta property="og:url" content="https://southsidearchitect-prog.github.io/southside_architects/">
 <meta property="og:image" content="https://southsidearchitect-prog.github.io/southside_architects/assets/wall.webp">
-<meta property="og:image:alt" content="仁武國小附設幼兒園的波浪圍牆設計提案">
+<meta property="og:image:alt" content="仁武國小附設幼兒園的波浪圍牆設計">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/southside.svg">
-<link rel="stylesheet" href="site.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="site.css?v=6">
+<script src="site.js?v=6" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -34,20 +34,21 @@
  <section id="home" aria-label="精選設計 / Featured designs">
   <div class="stage"><img src="assets/wall.webp" fetchpriority="high" alt="波浪形混凝土圍牆與彩色圓窗"><img alt="" aria-hidden="true"></div>
   <div class="intro" aria-live="polite">
-   <p class="meta"><span id="place">高雄</span><i></i><span id="year">2026</span><i></i><span data-en="Design proposal">設計提案</span></p>
+   <p class="meta"><span id="place">高雄</span><i></i><span id="year">2026</span><i></i><span id="stageLabel">執行中</span></p>
    <h1>仁武國小附設幼兒園</h1>
    <button class="open textLink"><span data-en="View project">查看作品</span><svg class="upRight"><use href="#arr"/></svg></button>
   </div>
   <a class="down" href="#work" aria-label="往下瀏覽 / Scroll"><svg><use href="#arr"/></svg></a>
   <div class="controls">
-    <div class="index"><span id="number">01</span><span class="track"><b></b></span>04</div>
+    <div class="index"><span id="number">01</span><span class="track"><b></b></span>05</div>
     <button class="circle prev" aria-label="上一張 / Previous"><svg><use href="#arr"/></svg></button>
     <button class="circle next" aria-label="下一張 / Next"><svg><use href="#arr"/></svg></button>
   </div>
  </section>
  <section id="work" class="section">
    <div class="heading"><h2 data-en="Selected projects">作品選集</h2><small data-en="作品選集">Selected projects</small></div>
-   <div class="projects"></div>
+   <div class="workGroup"><h3 data-en="In progress">執行中</h3><div id="ongoing" class="projects"></div></div>
+   <div class="workGroup"><h3 data-en="Competition entries">競圖提案</h3><div id="entries" class="projects"></div></div>
  </section>
  <section id="studio" class="section two">
    <div class="heading"><h2 data-en="Studio">關於南岸</h2><small data-en="關於南岸">Studio</small></div>
@@ -70,7 +71,7 @@
 </footer>
 <dialog aria-labelledby="projectName">
  <div class="dialogBar"><img src="assets/southside.svg" alt="南岸建築師事務所"><button class="close" aria-label="關閉 / Close"><span data-en="Close">關閉</span><span class="cross"></span></button></div>
- <article><h2 id="projectName"></h2><p class="facts"></p><p class="description"></p><div class="gallery"></div>
+ <article><h2 id="projectName"></h2><div class="details"><p class="facts"></p><button id="copyLink" data-en="Copy project link">複製作品連結</button></div><div id="film"></div><p class="description"></p><div class="gallery"></div>
  <button class="other textLink"><span data-en="Next project">下一件作品</span><svg><use href="#arr"/></svg></button></article>
 </dialog>
 </body>
