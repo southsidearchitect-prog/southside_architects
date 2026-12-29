@@ -248,3 +248,17 @@ h1:lang(en) .scope{letter-spacing:.04em}
  .expanded nav{overflow-y:auto;overscroll-behavior:contain;padding-block:clamp(16px,7vh,70px)}
  .expanded nav a{padding:clamp(10px,2.5vh,20px) 0}
 }
+#entries .project{container-type:inline-size}
+#entries .state:lang(en){display:block}
+#entries .state:lang(en)::before{content:none}
+@container (max-width:396px){
+ #entries .summary,#entries .state{font-size:13px;letter-spacing:.02em}
+}
+@container (max-width:345px){
+ #entries .state{display:block}
+ #entries .state::before{content:none}
+}
+@media(max-width:710px){
+ .meta{flex-wrap:wrap;row-gap:4px}
+ #stageLabel{letter-spacing:.025em}
+}

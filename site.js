@@ -29,6 +29,7 @@ const projects = [
   },
   {
     "slug": "horie",
+    "result": ["第二名（未得標）", "Second place (not selected)"],
     "title": [
       "鹽埕堀江意象更新",
       "Horie Market, Yancheng"
@@ -66,6 +67,7 @@ const projects = [
   },
   {
     "slug": "community",
+    "result": ["第二名（未得標）", "Second place (not selected)"],
     "cover": 1,
     "title": [
       "千歲、鳳南、千北、立德聯合里活動中心",
@@ -108,6 +110,7 @@ const projects = [
   },
   {
     "slug": "arts",
+    "result": ["第二名（未得標）", "Second place (not selected)"],
     "title": [
       "國立高雄師範大學藝術學院空間改造",
       "College of the Arts, National Kaohsiung Normal University"
@@ -201,7 +204,11 @@ tallView.addEventListener('change',()=>{if(slides[current][0]===2)slide(0)});
 let lang=0, current=0, active=0, request=0;
 const tr = pair => pair[lang];
 const src = ([key]) => 'assets/'+key+'.webp'+(/^(market|hall|arts)-/.test(key)?'?v=11':'');
-const statusText = p => p.competition ? tr(['競圖提案（未得標）','Competition entry · Not selected']) : tr(['執行中','In progress']);
+const statusText = (p,compact=false) => {
+  if(!p.competition)return tr(['執行中','In progress']);
+  const result=tr(p.result || ['未得標','Not selected']);
+  return compact ? result : tr(['競圖提案','Competition entry'])+' · '+result;
+};
 const facts = p => [tr(p.place), '2026', tr(p.type),statusText(p)].join(' · ');
 const header=$('header'), dialog=$('dialog'), stage=$('.stage');
 const labels=[...document.querySelectorAll('[data-en]')];
@@ -256,7 +263,7 @@ function cards(){
     btn.innerHTML='<span class="frame"><img loading="lazy" alt="" src="'+src(p.images[p.cover||0])+'"></span>'+
       '<span class="projectTitle">'+tr(p.short||p.title)+'<svg class="upRight"><use href="#arr"/></svg></span>'+
       '<span class="summary">'+[tr(p.place),'2026',tr(p.type)].join(' · ')+'</span>'+
-      '<span class="state">'+(p.competition?tr(['未得標','Not selected']):statusText(p))+'</span>';
+      '<span class="state">'+statusText(p,true)+'</span>';
     btn.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       e.preventDefault();show(i);
