@@ -284,7 +284,44 @@ function buildFilm(p,id){
   };
   mount.replaceChildren(start);
 }
-dialog.addEventListener('close',stopFilm);
+dialog.addEventListener('close',()=>{stopFilm();document.querySelector('.compare')?.remove()});
+const compareSets={"community":["hall","現況與修繕提案","Existing and proposed finishes",[[4,"街角外牆配色","Colour scheme at the street corner"],[3,"白色高塔與側牆","White tower and side elevation"],[5,"正面入口與窗框","Entrance and window surrounds"],[6,"從巷道看山牆","Gable seen from the lane"],[7,"屋頂小屋的斜屋面","Rooftop shed roof"],[8,"女兒牆頂面","Parapet coping"]]]};
+function comparisons(p){
+  const old=document.querySelector('.compare');
+  if(old)old.remove();
+  const data=compareSets[p.slug];
+  if(!data)return;
+  const [prefix,zh,en,items]=data;
+  const section=document.createElement('section');
+  section.className='compare';
+  section.innerHTML='<div class="compareHead"><h3></h3><button type="button"></button></div><div class="compareGrid"></div>';
+  section.querySelector('h3').textContent=tr([zh,en]);
+  const toggle=section.querySelector('button'),grid=section.querySelector('.compareGrid');
+  let still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const views=items.map(([id,cn,eng],i)=>{
+    const fig=document.createElement('figure'),img=new Image(),canvas=document.createElement('canvas'),caption=document.createElement('figcaption');
+    img.loading='lazy';img.alt=tr([cn+'，現況與設計提案交替顯示',eng+', alternating existing and proposed views']);
+    img.width=canvas.width=852;img.height=canvas.height=480;
+    canvas.setAttribute('role','img');canvas.setAttribute('aria-label',tr([cn+'現況',eng+', existing condition']));
+    img.onload=()=>{canvas.getContext('2d').drawImage(img,0,0);img.hidden=still;canvas.hidden=!still};
+    img.src='assets/'+prefix+'-compare-'+id+'.gif';
+    const number=document.createElement('small');number.textContent=String(i+1).padStart(2,'0');
+    caption.append(number,tr([cn,eng]));fig.append(img,canvas,caption);grid.append(fig);
+    return {img,canvas};
+  });
+  function update(){
+    toggle.classList.toggle('still',still);
+    toggle.textContent=still?tr(['自動對照','Play comparison']):tr(['固定看現況','Show existing']);
+    for(const {img,canvas}of views){
+      canvas.hidden=!still;
+      img.hidden=still;
+      if(still)img.loading='eager';
+    }
+  }
+  toggle.onclick=()=>{still=!still;update()};
+  update();
+  document.querySelector('.gallery').before(section);
+}
 function show(id){
   if(!dialog.open)returnHash=location.hash.startsWith('#project-')?'':location.hash;
   if(location.hash!==projectHash(id))history.replaceState(null,'',projectHash(id));
@@ -304,6 +341,7 @@ function show(id){
     figure.append(image,label);
     return figure;
   }));
+  comparisons(p);
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
   $('.close').focus({preventScroll:true});

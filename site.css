@@ -189,3 +189,16 @@ article .description{margin:32px 0;max-width:46em}
 
 .details .facts{text-wrap:balance}.state{white-space:nowrap}.projectTitle{overflow-wrap:anywhere}
 @media(max-width:710px){.details .facts{letter-spacing:.015em;line-height:1.8}.details{row-gap:10px}}
+
+.compare{margin:clamp(40px,6vw,96px) 0 0;border-top:1px solid #262c293b;padding-top:24px}
+.compareHead{display:flex;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap;margin:0 0 22px}
+.compareHead h3{margin:0;font-size:clamp(21px,2vw,30px)}
+.compareHead button{display:inline-flex;align-items:center;gap:9px;min-height:40px;font-size:14px;letter-spacing:.05em;line-height:1.5}
+.compareHead button:before{content:"";width:9px;height:12px;box-sizing:border-box;border-inline:3px solid}
+.compareHead button.still:before{width:0;height:0;border:6px solid transparent;border-left:10px solid currentColor;border-right:0}
+.compareGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 2vw}
+.compareGrid img,.compareGrid canvas{display:block;width:100%;height:auto;aspect-ratio:852/480;background:#e6e2dc}
+.compareGrid :is(img,canvas)[hidden]{display:none}
+.compareGrid figcaption{display:flex;gap:14px;align-items:baseline}
+.compareGrid small{font:12px Arial,sans-serif;color:#6b6b64;letter-spacing:.08em}
+@media(max-width:710px){.compareGrid{grid-template-columns:1fr;gap:26px}.compareHead{gap:0 12px;margin-bottom:14px}.compareHead button{font-size:13px}}
