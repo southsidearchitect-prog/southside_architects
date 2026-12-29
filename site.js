@@ -148,6 +148,49 @@ const projects = [
     ]
   }
 ];
+const scopes=[["圍牆與地坪探索","Walls and play surfaces"],["入口與外園改善","Gates and outdoor spaces"],["商圈入口意象","Market gateways"],["外牆與屋頂修繕","Facade and roof renovation"],["中庭展演空間","Courtyard performance space"]];
+const walking=p=>p.slug==='renwu'||p.slug==='laiyi';
+const walkUrl=p=>'./'+p.slug+'.html'+(lang?'?lang=en':'');
+let stopReel=()=>{};
+function makeWalk(p){
+ stopReel();
+ const reel=document.querySelector('.walkCard'),go=document.querySelector('#tryWalk'),toggle=reel.querySelector('button');
+ reel.hidden=!walking(p);go.hidden=reel.hidden;
+ if(reel.hidden)return;
+ go.href=walkUrl(p);
+ const rw=p.slug==='renwu';
+ const vid=document.createElement('video');vid.loop=true;vid.muted=true;vid.defaultMuted=true;vid.playsInline=true;vid.preload='none';
+ vid.setAttribute('aria-hidden','true');vid.poster='assets/'+p.slug+'-walk.webp';vid.src='assets/'+p.slug+'-walk.mp4';
+ go.innerHTML='<span class="walkTitle">'+tr(['3D 空間漫遊','3D walkthrough'])+'</span><span class="walkIcon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 20v-9c0-6 26-6 26 0v9M3 20c0 6 26 6 26 0M3 20c0-3 7-5 12-5m8 1c3 1 6 2 6 4M11 11l5 4-5 4"/></svg></span><span class="walkCta">'+tr(rw?['從入口走進遊戲場','Walk into the playground']:['從前門走進球場','Walk into the schoolyard'])+'<svg class="upRight"><use href="#arr"/></svg></span>';
+ go.prepend(vid);
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let allowed=!motion.matches,shown=false;
+ function button(){
+  toggle.classList.toggle('still',vid.paused);
+  toggle.title=tr(vid.paused?['播放漫遊預覽','Play walkthrough preview']:['暫停漫遊預覽','Pause walkthrough preview']);
+  toggle.setAttribute('aria-label',toggle.title)
+ }
+ function run(){
+  if(allowed&&shown&&!document.hidden&&dialog.open&&!document.querySelector('#film video:not([hidden])')){
+   vid.play().catch(button);
+  }else vid.pause()
+ }
+ function prefer(){allowed=!motion.matches;run()}
+ toggle.hidden=false;toggle.onclick=()=>{allowed=vid.paused;run()};
+ vid.onplay=vid.onpause=button;vid.onerror=()=>{if(vid.isConnected&&vid.hasAttribute('src'))toggle.hidden=true};
+ const obs=new IntersectionObserver(entries=>{shown=entries[0].isIntersecting;run()},{threshold:.08});
+ obs.observe(reel);button();motion.addEventListener('change',prefer);
+ document.addEventListener('visibilitychange',run);
+ window.addEventListener('pageshow',run);
+ stopReel=()=>{
+  obs.disconnect();motion.removeEventListener('change',prefer);document.removeEventListener('visibilitychange',run);
+  window.removeEventListener('pageshow',run);vid.onplay=vid.onpause=vid.onerror=null;
+  vid.pause();vid.removeAttribute('src');vid.load();go.replaceChildren();toggle.onclick=null;
+  stopReel=()=>{}
+ }
+}
+
+
 const slides = [[0,1,'55%'],[1,1,'50%'],[2,0,'44%'],[3,1,'50%'],[4,0,'42%']];
 const tallView=matchMedia('(max-aspect-ratio: 2/3)');
 function currentSlide(){
@@ -157,7 +200,7 @@ function currentSlide(){
 tallView.addEventListener('change',()=>{if(slides[current][0]===2)slide(0)});
 let lang=0, current=0, active=0, request=0;
 const tr = pair => pair[lang];
-const src = ([key]) => 'assets/'+key+'.webp'+(/^(market|hall|arts)-/.test(key)?'?v=8':'');
+const src = ([key]) => 'assets/'+key+'.webp'+(/^(market|hall|arts)-/.test(key)?'?v=11':'');
 const statusText = p => p.competition ? tr(['競圖提案（未得標）','Competition entry · Not selected']) : tr(['執行中','In progress']);
 const facts = p => [tr(p.place), '2026', tr(p.type),statusText(p)].join(' · ');
 const header=$('header'), dialog=$('dialog'), stage=$('.stage');
@@ -167,7 +210,9 @@ function caption(){
   const [id,img]=currentSlide(), p=projects[id];
   $('#place').textContent=tr(p.place);
   $('h1').textContent=tr(p.short||p.title);
+  const scope=document.createElement('span');scope.className='scope';scope.textContent=tr(scopes[id]);$('h1').append(scope);
   $('#stageLabel').textContent=statusText(p);
+  $('.homeWalk').hidden=!walking(p); $('.homeWalk').href=walkUrl(p);
   $('#number').textContent=String(current+1).padStart(2,'0');
   $('.track b').style.width=(current+1)*100/slides.length+'%';
   stage.firstElementChild.alt=p.images[img][lang+1];
@@ -278,13 +323,19 @@ function buildFilm(p,id){
       a.textContent=tr(['直接開啟影片','Open video']);
       mount.replaceChildren(a);
     });
+    document.querySelector('.walkCard video')?.pause();
     mount.replaceChildren(video);
+    const dismiss=document.createElement('button');
+    dismiss.type='button';dismiss.className='stopMovie';dismiss.textContent=tr(['收起影片　×','Close film　×']);
+    const done=()=>{if(!video.isConnected)return;buildFilm(p,id);makeWalk(p);mount.querySelector('button').focus({preventScroll:true})};
+    dismiss.onclick=done;video.onended=done;
+    mount.append(dismiss);
     video.focus({preventScroll:true});
     video.play().catch(()=>{ /* A manual play button remains available. */ });
   };
   mount.replaceChildren(start);
 }
-dialog.addEventListener('close',()=>{stopFilm();document.querySelector('.compare')?.remove()});
+dialog.addEventListener('close',()=>{if(dialog.open)return;stopReel();stopFilm();document.querySelector('.compare')?.remove()});
 const compareSets={"community":["hall","現況與修繕提案","Existing and proposed finishes",[[4,"街角外牆配色","Colour scheme at the street corner"],[3,"白色高塔與側牆","White tower and side elevation"],[5,"正面入口與窗框","Entrance and window surrounds"],[6,"從巷道看山牆","Gable seen from the lane"],[7,"屋頂小屋的斜屋面","Rooftop shed roof"],[8,"女兒牆頂面","Parapet coping"]]]};
 function comparisons(p){
   const old=document.querySelector('.compare');
@@ -329,6 +380,7 @@ function show(id){
   $('#copyLink').textContent=tr(['複製作品連結','Copy project link']);
   active=id;
   buildFilm(projects[id],id);
+  makeWalk(projects[id]);
   const p=projects[id];
   $('#projectName').textContent=tr(p.title);
   $('.facts').textContent=facts(p);
@@ -386,6 +438,6 @@ $('.lang').onclick=()=>{
   cards();caption();
 };
 stage.firstElementChild.style.objectPosition=slides[0][2]+' center';
-cards();caption();sticky();syncProject();
+cards();caption();sticky();if(new URLSearchParams(location.search).get('lang')==='en')$('.lang').click();syncProject();
 
 
