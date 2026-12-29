@@ -474,4 +474,12 @@ function failed(e){
   q('#state').hidden=true;q('#controls').hidden=false;
  }catch(e){failed(e)}
 })();
+</script><script>
+const returnPanel=new URLSearchParams(location.search).get('panel');
+if(['study','second'].includes(returnPanel)){
+ const back=document.getElementById('return'),target=new URL(back.href);
+ target.searchParams.set('view',returnPanel);
+ target.searchParams.set('v','17');
+ back.href=target.href;
+}
 </script></body></html>

@@ -18,13 +18,13 @@ const projects = [
     slug:'laiyi',title:['來義鄉立幼兒園','Laiyi Township Kindergarten'],
     place:['屏東','Pingtung'],
     type:['園舍與戶外空間改善','Building and courtyard improvements'],
-    text:['兩翼園舍圍出一座面向街角的前庭。提案以橘紅色門扇標出入口，從這裡往內，彩色鋪面把球場、遊具和教室前的走廊連在一起。沿著外牆，直立格柵在走廊和街道之間留出一道半開放的邊界。','Two wings frame a courtyard facing the street corner. A rust-coloured gate marks the entrance. Beyond it, coloured paving connects the court, play equipment and classroom verandas. Vertical fins form a partly open screen between the corridor and the street.'],
+    text:['兩翼園舍圍出一座面向街角的前庭。提案以橘紅色門扇標出入口，從這裡往內，彩色鋪面把球場、遊具和教室前的走廊連在一起。南側走廊外，耐候鋼肋片的弧度逐片變化。沿牆走過，走廊裡的景象在縫隙間時隱時現。','Two wings frame a courtyard facing the street corner. A rust-coloured gate marks the entrance. Beyond it, coloured paving connects the court, play equipment and classroom verandas. Along the south corridor, the curve of each weathering steel fin varies slightly. Views into the corridor open and close as you walk past.'],
     images:[
       ['court','園舍與前庭配置','School buildings and forecourt'],
       ['gate','街角入口與門扇','The gate at the street corner'],
       ['play','遊戲區與球場交界','Where the playground meets the court'],
       ['room','室內天花與照明配置','Ceiling and lighting layout'],
-      ['screen','走廊外側的垂直格柵','Vertical fins along the corridor']
+      ['screen','南側走廊的耐候鋼肋片','Weathering steel fins along the south corridor']
     ]
   },
   {
@@ -153,7 +153,7 @@ const projects = [
 ];
 const scopes=[["圍牆與地坪探索","Walls and play surfaces"],["入口與外園改善","Gates and outdoor spaces"],["商圈入口意象","Market gateways"],["外牆與屋頂修繕","Facade and roof renovation"],["中庭展演空間","Courtyard performance space"]];
 const walking=p=>p.slug==='renwu'||p.slug==='laiyi';
-const walkUrl=p=>'./'+p.slug+'.html'+(lang?'?lang=en':'');
+const walkUrl=p=>'./'+p.slug+'.html?v=17'+(lang?'&lang=en':'');
 let stopReel=()=>{};
 function makeWalk(p){
  stopReel();
@@ -279,16 +279,25 @@ function syncProject(){
 }
 function restoreHash(){
   if(location.hash===projectHash(active)){
-    history.replaceState(null,'',returnHash||location.pathname+location.search);
+    const currentURL=new URL(location.href);
+    if(currentURL.protocol!=='file:')currentURL.searchParams.delete('view');
+    currentURL.hash=openedViaLink?'work':returnHash;
+    history.replaceState(null,'',currentURL);
+    if(openedViaLink)$('#work').scrollIntoView({behavior:'instant'});
+    openedViaLink=false;
   }
 }
-let returnHash='',shareTimer;
+let returnHash='',shareTimer,openedViaLink=false;
 async function copyProject(){
+  const canonical=new URL('./',location.href);
+  if(lang)canonical.searchParams.set('lang','en');
+  canonical.hash=projectHash(active);
+  const permalink=canonical.href;
   try{
-    await navigator.clipboard.writeText(location.href);
+    await navigator.clipboard.writeText(permalink);
     $('#copyLink').textContent=tr(['已複製','Copied']);
   }catch{
-    window.prompt(tr(['複製作品連結','Copy project link']),location.href);
+    window.prompt(tr(['複製作品連結','Copy project link']),permalink);
   }
   clearTimeout(shareTimer);
   shareTimer=setTimeout(()=>$('#copyLink').textContent=tr(['複製作品連結','Copy project link']),2200);
@@ -321,7 +330,7 @@ function buildFilm(p,id){
     video.poster=still;
     video.preload='none';
     video.setAttribute('aria-label',tr(p.title));
-    video.src='assets/'+p.slug+'.mp4';
+    video.src='assets/'+p.slug+'.mp4'+(p.slug==='laiyi'?'?v=17':'');
     video.addEventListener('error',()=>{
       if(!video.isConnected||!video.hasAttribute('src'))return;
       const a=document.createElement('a');
@@ -343,7 +352,7 @@ function buildFilm(p,id){
   mount.replaceChildren(start);
 }
 dialog.addEventListener('close',()=>{if(dialog.open)return;stopReel();stopFilm();document.querySelector('.compare')?.remove()});
-const compareSets={"community":["hall","現況與修繕提案","Existing and proposed finishes",[[4,"街角外牆配色","Colour scheme at the street corner"],[3,"白色高塔與側牆","White tower and side elevation"],[5,"正面入口與窗框","Entrance and window surrounds"],[6,"從巷道看山牆","Gable seen from the lane"],[7,"屋頂小屋的斜屋面","Rooftop shed roof"],[8,"女兒牆頂面","Parapet coping"]]]};
+const compareSets={"community": ["hall", "現況與修繕提案", "Existing and proposed finishes", [[4, "街角外牆配色", "Colour scheme at the street corner"], [3, "白色高塔與側牆", "White tower and side elevation"], [5, "正面入口與窗框", "Entrance and window surrounds"], [6, "從巷道看山牆", "Gable seen from the lane"], [7, "屋頂小屋的斜屋面", "Rooftop shed roof"], [8, "女兒牆頂面", "Parapet coping"]]], "horie": ["market", "入口新舊與日夜對照", "Gateways by day and night", [[1, "瀨南街入口・方塊燈箱", "Senan Street · illuminated letter boxes"], [2, "必忠街入口・膠囊光廊", "Bizhong Street · rounded lightbox"], [3, "五福七賢路口・堀江之鑰", "Wufu–Qixian intersection · vertical marker"]]], "arts": ["arts", "中庭改造前後模擬", "Courtyard design studies", [[3, "從回廊俯瞰中央廣場", "Courtyard from the upper walkway"], [5, "從側廊看舞台與遮陽棚", "Stage and canopy from the side gallery"], [7, "正對舞台的觀眾視角", "The audience view of the stage"], [6, "站在舞台上回望校舍", "Looking back at the buildings from the stage"], [4, "塔樓旁的遮陽範圍", "Shade beside the tower"], [8, "舞台邊緣與廣場鋪面", "The platform edge and the courtyard paving"], [9, "從步道走向舞台", "Approach to the stage"], [10, "磚牆旁的植栽與地坪", "Planting and ground cover beside the brick wall"]]]};
 function comparisons(p){
   const old=document.querySelector('.compare');
   if(old)old.remove();
@@ -381,7 +390,14 @@ function comparisons(p){
   document.querySelector('.gallery').before(section);
 }
 function show(id){
-  if(!dialog.open)returnHash=location.hash.startsWith('#project-')?'':location.hash;
+  if(!dialog.open){
+    openedViaLink=location.hash.startsWith('#project-');
+    returnHash=openedViaLink?'':location.hash;
+  }else if(location.protocol!=='file:'&&location.search.includes('view=')){
+    const currentURL=new URL(location.href);
+    currentURL.searchParams.delete('view');
+    history.replaceState(null,'',currentURL);
+  }
   if(location.hash!==projectHash(id))history.replaceState(null,'',projectHash(id));
   clearTimeout(shareTimer);
   $('#copyLink').textContent=tr(['複製作品連結','Copy project link']);
@@ -395,12 +411,32 @@ function show(id){
   $('.gallery').replaceChildren(...p.images.map(([key,zh,en],i)=>{
     const figure=document.createElement('figure'), image=new Image(), label=document.createElement('figcaption');
     image.loading=i?'lazy':'eager';
-    image.src=src([key]); image.alt=label.textContent=(p.competition && !i ? tr(['提案合成圖 ｜ ','Design visualization · ']) : '')+tr([zh,en]);
+    image.src=key==='screen'?'assets/screen.webp?v=17':src([key]); image.alt=label.textContent=(p.competition && !i ? tr(['提案合成圖 ｜ ','Design visualization · ']) : '')+tr([zh,en]);
     image.style.aspectRatio='auto '+(['16/9','4960/3507','3/2','4/3','4/3'][id]);
-    figure.append(image,label);
+    if(p.slug==='laiyi' && key==='screen'){
+      figure.id='southFacade';
+      figure.style.scrollMarginTop='96px';figure.style.outline='none';
+      image.width=2300;image.height=1624;
+      image.style.aspectRatio='auto 2300/1624';
+      const zoom=document.createElement('button'),go=document.createElement('a');
+      zoom.className='plateZoom';zoom.type='button';zoom.setAttribute('aria-label',tr(['放大查看','Enlarge '])+image.alt);
+      zoom.append(image);
+      zoom.onclick=()=>studyZoom(image.src,image.alt,lang);
+      go.href='./laiyi.html?v=17&panel=facade'+(lang?'&lang=en':'')+'#screen';
+      go.textContent=tr(['進入此處漫遊 ↗','View in 3D ↗']);
+      go.style.cssText='padding:4px 0;border-bottom:1px solid #22242160;white-space:nowrap;color:#333b34';
+      label.style.cssText='display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px 14px';
+      label.append(go);figure.append(zoom,label);
+    }else figure.append(image,label);
     return figure;
   }));
   comparisons(p);
+  if(p.slug==='laiyi' && new URLSearchParams(location.search).get('view')==='facade'){
+    const panel=document.querySelector('#southFacade');
+    panel.style.cssText+=';width:min(100%,94vh);margin-inline:auto';
+    document.querySelector('.gallery').prepend(panel);
+  }
+  projectStudies(p,lang);
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
   $('.close').focus({preventScroll:true});
