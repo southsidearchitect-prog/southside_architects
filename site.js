@@ -49,23 +49,24 @@ const projects = [
     "images": [
       [
         "market-1",
-        "堀江商場入口夜景示意",
-        "A night view of the proposed entrance"
+        "沿街店面與分格燈箱門架的夜景模擬",
+        "Night view of the proposed illuminated gateway and adjacent shops"
       ],
       [
         "market-2",
-        "圓角橫牌與柱側燈箱",
-        "Rounded sign and vertical light boxes"
+        "從街角看圓角門架與行道樹",
+        "Street trees and the curved sign seen from the corner"
       ],
       [
         "market-3",
-        "分格字箱入口方案",
-        "Entrance study with individual letter boxes"
+        "入夜後的橫向招牌與柱側燈箱",
+        "The overhead sign and column lights after dark"
       ]
     ]
   },
   {
     "slug": "community",
+    "cover": 1,
     "title": [
       "千歲、鳳南、千北、立德聯合里活動中心",
       "Joint Community Center, Sanmin"
@@ -90,18 +91,18 @@ const projects = [
     "images": [
       [
         "hall-2",
-        "巷道望向活動中心的外牆提案",
-        "Proposed facade seen from the lane"
+        "巷道遠望白色山牆與兩側街屋",
+        "White gables above the shops and homes along the lane"
       ],
       [
         "hall-1",
-        "正立面色彩計畫",
-        "Colour study for the front elevation"
+        "街角望向陶紅色外牆與入口",
+        "The proposed terracotta facade and entrance from the street corner"
       ],
       [
         "hall-3",
-        "屋頂小屋金屬斜面修繕示意",
-        "Proposed sloping metal roof"
+        "黃昏時的入口與沿街立面模擬",
+        "Dusk view of the proposed entrance and street frontage"
       ]
     ]
   },
@@ -131,33 +132,39 @@ const projects = [
     "images": [
       [
         "arts-1",
-        "中央廣場戶外展演舞台",
-        "Outdoor stage in the central plaza"
+        "從校舍走廊俯瞰舞台與中庭植栽",
+        "The stage and courtyard planting seen from the upper corridor"
       ],
       [
         "arts-2",
-        "舞台與入口步道配置",
-        "Stage and approach path"
+        "遮陽棚下的舞台與兩側校舍",
+        "The stage beneath the canopy, framed by the two classroom wings"
       ],
       [
         "arts-4",
-        "平台、樹皮及透水碎石的交界",
-        "The edge of the stage, bark and permeable gravel"
+        "中庭舞台與回廊的夜間照明模擬",
+        "Proposed night lighting for the stage and surrounding galleries"
       ]
     ]
   }
 ];
-const slides = [[0,1,'55%'],[1,1,'50%'],[2,0,'50%'],[3,0,'37%'],[4,0,'48%']];
+const slides = [[0,1,'55%'],[1,1,'50%'],[2,0,'44%'],[3,1,'50%'],[4,0,'42%']];
+const tallView=matchMedia('(max-aspect-ratio: 2/3)');
+function currentSlide(){
+  const slide=slides[current];
+  return slide[0]===2 && tallView.matches ? [2,2,'34%'] : slide;
+}
+tallView.addEventListener('change',()=>{if(slides[current][0]===2)slide(0)});
 let lang=0, current=0, active=0, request=0;
 const tr = pair => pair[lang];
-const src = item => 'assets/'+item[0]+'.webp';
+const src = ([key]) => 'assets/'+key+'.webp'+(/^(market|hall|arts)-/.test(key)?'?v=8':'');
 const statusText = p => p.competition ? tr(['競圖提案（未得標）','Competition entry · Not selected']) : tr(['執行中','In progress']);
 const facts = p => [tr(p.place), '2026', tr(p.type),statusText(p)].join(' · ');
 const header=$('header'), dialog=$('dialog'), stage=$('.stage');
 const labels=[...document.querySelectorAll('[data-en]')];
 labels.forEach(el=>el.dataset.zh=el.textContent);
 function caption(){
-  const [id,img]=slides[current], p=projects[id];
+  const [id,img]=currentSlide(), p=projects[id];
   $('#place').textContent=tr(p.place);
   $('h1').textContent=tr(p.short||p.title);
   $('#stageLabel').textContent=statusText(p);
@@ -168,7 +175,7 @@ function caption(){
 async function slide(step){
   const token=++request;
   current=(current+step+slides.length)%slides.length;
-  const [id,img,pos]=slides[current], item=projects[id].images[img];
+  const [id,img,pos]=currentSlide(), item=projects[id].images[img];
   const incoming=new Image();
   incoming.src=src(item);
   try{await incoming.decode()}catch{return}
@@ -201,7 +208,7 @@ function cards(){
     const btn=document.createElement('a');
     btn.className='project';
     btn.href='#project-'+p.slug;
-    btn.innerHTML='<span class="frame"><img loading="lazy" alt="" src="'+src(p.images[0])+'"></span>'+
+    btn.innerHTML='<span class="frame"><img loading="lazy" alt="" src="'+src(p.images[p.cover||0])+'"></span>'+
       '<span class="projectTitle">'+tr(p.short||p.title)+'<svg class="upRight"><use href="#arr"/></svg></span>'+
       '<span class="summary">'+[tr(p.place),'2026',tr(p.type)].join(' · ')+'</span>'+
       '<span class="state">'+(p.competition?tr(['未得標','Not selected']):statusText(p))+'</span>';
@@ -252,7 +259,7 @@ function buildFilm(p,id){
   const mount=$('#film');
   const start=document.createElement('button');
   start.className='poster';
-  const still=src(p.images[[2,1,0,0,1][id]]);
+  const still=src(p.images[[2,1,2,2,2][id]]);
   start.setAttribute('aria-label',tr(['播放作品影片','Play project film'])+' '+tr(p.title));
   start.innerHTML='<img alt="" src="'+still+'"><span class="playIcon" aria-hidden="true"></span><span class="filmLabel">'+tr(['作品影片','Project film'])+'　'+filmDurations[id]+'</span>';
   start.onclick=()=>{
@@ -292,8 +299,8 @@ function show(id){
   $('.gallery').replaceChildren(...p.images.map(([key,zh,en],i)=>{
     const figure=document.createElement('figure'), image=new Image(), label=document.createElement('figcaption');
     image.loading=i?'lazy':'eager';
-    image.src=src([key]); image.alt=label.textContent=tr([zh,en]);
-    image.style.aspectRatio='auto '+(['16/9','4960/3507','16/9','4/3','16/9'][id]);
+    image.src=src([key]); image.alt=label.textContent=(p.competition && !i ? tr(['提案合成圖 ｜ ','Design visualization · ']) : '')+tr([zh,en]);
+    image.style.aspectRatio='auto '+(['16/9','4960/3507','3/2','4/3','4/3'][id]);
     figure.append(image,label);
     return figure;
   }));
