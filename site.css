@@ -242,3 +242,9 @@ h1:lang(en) .scope{letter-spacing:.04em}
 }
 .stopMovie{display:inline-flex;gap:8px;align-items:center;font-size:14px;letter-spacing:.05em;border-bottom:1px solid #23392a7a;padding:3px 0 5px;margin-top:13px}
 .stopMovie:hover{color:#955544}
+#studio .architectLink{margin-top:28px}
+@media(max-width:710px){
+ header.expanded{transition:none}
+ .expanded nav{overflow-y:auto;overscroll-behavior:contain;padding-block:clamp(16px,7vh,70px)}
+ .expanded nav a{padding:clamp(10px,2.5vh,20px) 0}
+}

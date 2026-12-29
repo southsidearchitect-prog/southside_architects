@@ -431,6 +431,7 @@ $('#copy').onclick=async()=>{
 };
 $('.lang').onclick=()=>{
   lang=1-lang;
+  document.querySelectorAll('.architectLink').forEach(a=>a.href='./architect.html'+(lang?'?lang=en':''));
   document.documentElement.lang=tr(['zh-Hant-TW','en']);
   $('.lang').textContent=tr(['EN','中文']);
   $('.lang').lang=tr(['en','zh-Hant-TW']);
