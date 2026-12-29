@@ -4,7 +4,7 @@
   "private": true,
   "description": "Offline manual land assessment evidence workspace",
   "scripts": {
-    "test": "node --check app.js && node test-core.cjs && node test-static.cjs"
+    "test": "cd land && node --check app.js && node test-core.cjs && node test-static.cjs"
   },
   "engines": {
     "node": ">=20"
