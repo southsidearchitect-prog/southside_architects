@@ -330,7 +330,7 @@ function buildFilm(p,id){
     video.poster=still;
     video.preload='none';
     video.setAttribute('aria-label',tr(p.title));
-    video.src='assets/'+p.slug+'.mp4'+(p.slug==='laiyi'?'?v=17':'');
+    video.src='assets/'+p.slug+'.mp4'+(p.slug==='arts'?'?v=18':p.slug==='laiyi'?'?v=17':'');
     video.addEventListener('error',()=>{
       if(!video.isConnected||!video.hasAttribute('src'))return;
       const a=document.createElement('a');
