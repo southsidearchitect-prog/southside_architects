@@ -1,0 +1,12 @@
+h1{font-size:clamp(.9375rem,1.25vw,1.25rem);line-height:1.32;letter-spacing:.045em;margin-bottom:3px}
+small{line-height:1.4;letter-spacing:.07em}
+:root{letter-spacing:.025em}
+#state{line-height:1.65}
+#hint,#pace button span{line-height:1.45;letter-spacing:.025em}
+:lang(en):is(h1,small,#hint,nav,#guide){letter-spacing:0}
+@media(max-width:760px),(max-height:520px){
+ h1{font-size:.90625rem;letter-spacing:.035em}
+ small{font-size:.6875rem;letter-spacing:.035em}
+ #hint{font-size:.75rem;white-space:normal;width:max-content;max-width:90vw}
+}
+@media(max-width:365px){h1{font-size:.8125rem}#return{gap:8px}small{font-size:.625rem}#eye{padding-inline:9px}}

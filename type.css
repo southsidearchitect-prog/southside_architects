@@ -1,0 +1,95 @@
+footer .heading small{color:#bcc2bc}
+@media(max-width:710px){#studio .copy p:lang(zh){text-wrap:balance}}
+/* 全站字階，沿用正式版的所有圖文欄位。 */
+:root{
+ --display:clamp(1.875rem,3.08vw,3.125rem);
+ --project:clamp(1.5rem,2.32vw,2.5rem);
+ --section:clamp(1.125rem,1.4vw,1.375rem);
+ --lead:clamp(1.0625rem,1.26vw,1.25rem);
+ --note:1rem; --body:1rem; --caption:.8125rem;
+ --tracking:.02em; --leading:1.72;
+}
+nav,.lang,.textLink,.close,.profileEnd .textLink{font-size:.875rem;letter-spacing:.065em}
+nav a{padding-block:12px}
+.meta,.facts,.projectCrumb,small,figcaption,.summary,.state,.wallLead small,.contactLine{font-size:var(--caption);letter-spacing:.025em;line-height:1.58}
+.meta{gap:12px;letter-spacing:.065em}
+.intro h1{font-size:var(--display);letter-spacing:.055em;line-height:1.23;margin:11px 0 24px}
+.intro h1 .scope{font-size:var(--caption);letter-spacing:.075em;line-height:1.45}
+.intro h1:lang(en) .scope{letter-spacing:.02em}
+.heading,.profile .heading{gap:15px;margin-bottom:30px}
+.profile .heading{margin-bottom:18px}
+.heading h2,.profile .heading h1{font-size:var(--section);line-height:1.4;letter-spacing:.065em}
+.heading small,.profile .heading small{font-size:.8125rem;letter-spacing:.04em}
+.workGroup h3{font-size:var(--note);letter-spacing:.045em;line-height:1.45;margin-bottom:20px}
+.projectTitle,#entries .projectTitle{font-size:var(--lead);letter-spacing:.04em;line-height:1.4;margin:15px 0 4px}
+.copy h3,#study h3,.compare h3{font-size:var(--lead);line-height:1.45;letter-spacing:.045em}
+.copy h3{margin-bottom:16px}
+.copy p,.description,#study p,.statement{
+ font-size:var(--body);line-height:var(--leading);letter-spacing:var(--tracking);text-wrap:pretty;
+}
+.copy p{margin-bottom:.85em}
+.copy ul{padding-top:16px}
+.copy li{font-size:.9375rem;line-height:1.5;padding-block:13px;letter-spacing:.045em}
+#studio .architectLink{margin-top:22px}
+.email{font-size:clamp(1.125rem,1.55vw,1.625rem);line-height:1.4}
+.contactLine{margin-top:20px}
+.signature h2{font-size:clamp(1.4375rem,1.82vw,1.875rem);line-height:1.3;letter-spacing:.09em;margin-bottom:9px}
+.signature p{font-size:.8125rem;letter-spacing:.045em;line-height:1.55}
+.statement p+p{margin-top:.88em}
+.bio{row-gap:clamp(20px,1.8vw,30px)}
+#projectName{font-size:var(--project);line-height:1.32}
+#projectName:lang(zh){letter-spacing:.035em}
+.details{margin:9px 0 24px;row-gap:8px}
+.details .facts{line-height:1.6;letter-spacing:.025em}
+.jumpLinks,.wallNotes a,#copyLink,.compareHead button,.stopMovie{font-size:.875rem;letter-spacing:.025em}
+article .description{margin:25px 0}
+.walkTitle{font-size:var(--note);letter-spacing:.06em}
+.walkCta,.filmLabel{font-size:var(--caption);letter-spacing:.045em}
+.wallNotes h4{font-size:var(--note);letter-spacing:.03em;line-height:1.5}
+.wallLead{margin-bottom:18px}
+.wallNotes{margin-bottom:17px}
+.contextText small{margin-bottom:6px}
+figcaption{margin-top:8px}
+:lang(en):is(.copy p,.description,.statement,#study p){line-height:1.6;letter-spacing:0}
+:lang(en):is(.intro h1,.heading h2,.profile .heading h1,.workGroup h3,.copy h3,#entries .projectTitle,.wallNotes h4,.compare h3,.copy li,.walkTitle,.walkCta,.signature h2,.textLink,nav){letter-spacing:0}
+@media(max-width:900px){
+ .heading{margin-bottom:21px}
+ .intro h1{margin-bottom:32px}
+ .email{font-size:clamp(.9375rem,4.25vw,1.375rem)}
+}
+@media(max-width:870px){.intro h1 .scope{margin-top:7px}}
+@media(max-width:820px){
+ .bio{row-gap:20px}
+ .profile .heading{margin-bottom:15px}
+}
+@media(max-width:710px){
+ :root{--display:clamp(1.4375rem,6.5vw,2rem);--project:clamp(1.25rem,5.12vw,1.5rem);--section:1.125rem;--lead:1.0625rem;--leading:1.7;--tracking:.012em}
+ .expanded nav{font-size:1.1875rem;gap:10px}
+ .meta{gap:8px;letter-spacing:.04em;row-gap:4px}
+ .intro h1,.intro h1:lang(en){font-size:var(--display);margin:11px 0 15px}
+ .intro h1:lang(zh){letter-spacing:.03em}
+ .intro h1 .scope{letter-spacing:.055em}
+ .heading,.profile .heading{gap:13px}
+ .heading small,.profile .heading small,.wallLead small,.projectCrumb{font-size:.75rem}
+ .projectTitle,#entries .projectTitle{margin-top:12px}
+ .workGroup h3{font-size:.9375rem;margin-bottom:18px}
+ .signature h2{font-size:1.375rem;margin-bottom:7px}
+ .details{margin-bottom:19px}
+ article .description{margin:21px 0}
+ .wallLead,.wallNotes{margin-bottom:15px}
+ .walkTitle{font-size:.875rem}
+ .wallNotes a,.jumpLinks,.details #copyLink,.compareHead button{font-size:.8125rem;letter-spacing:.01em}
+ .viewerBar{font-size:.8125rem}
+}
+@media(max-width:370px){.dialogBar .close{gap:4px}.projectCrumb{font-size:.75rem;letter-spacing:0}}
+@media(max-height:540px) and (orientation:landscape){
+ .intro h1,.intro h1:lang(en){font-size:1.375rem;margin:7px 0 11px}
+ .intro{max-width:65vw}
+ .intro h1 .scope{margin-top:2px;font-size:.75rem}
+}
+
+/* One site-wide view before the design text, then four detail views. */
+.siteOverview{margin:0 0 clamp(18px,1.9vw,30px)}
+.mediaPair:has(+.siteOverview){margin-bottom:clamp(16px,1.6vw,28px)}
+.siteOverview img{display:block;width:100%;height:auto}
+.siteOverview~.gallery figure:first-child{grid-column:auto}

@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s);
 const projects = [
   {
-    slug:'renwu',title:['仁武國小附設幼兒園','Renwu Elementary School Kindergarten'],
+    slug:'renwu',overview:'aerial',title:['仁武國小附設幼兒園','Renwu Elementary School Kindergarten'],
     place:['高雄','Kaohsiung'],
     type:['外園地坪與圍牆改善','Playground and perimeter wall'],
     text:['從街道望向園內，圍牆的高度隨著曲線起伏。大小不一的圓孔開在不同高度，讓孩子能從自己的視線看出去。牆內側的地坪也跟著起伏，色帶一路延伸到遊具與樹下的座椅。','A gently undulating wall follows the street. Round openings at different heights give children their own views out. Inside, the ground echoes the rise and fall of the wall, with bands of colour leading to the playground and a shaded seat beneath the tree.'],
@@ -15,7 +15,7 @@ const projects = [
     ]
   },
   {
-    slug:'laiyi',title:['來義鄉立幼兒園','Laiyi Township Kindergarten'],
+    slug:'laiyi',overview:'court',title:['來義鄉立幼兒園','Laiyi Township Kindergarten'],
     place:['屏東','Pingtung'],
     type:['園舍與戶外空間改善','Building and courtyard improvements'],
     text:['兩翼園舍圍出一座面向街角的前庭。提案以橘紅色門扇標出入口，從這裡往內，彩色鋪面把球場、遊具和教室前的走廊連在一起。南側走廊外，耐候鋼肋片的弧度逐片變化。沿牆走過，走廊裡的景象在縫隙間時隱時現。','Two wings frame a courtyard facing the street corner. A rust-coloured gate marks the entrance. Beyond it, coloured paving connects the court, play equipment and classroom verandas. Along the south corridor, the curve of each weathering steel fin varies slightly. Views into the corridor open and close as you walk past.'],
@@ -153,7 +153,7 @@ const projects = [
 ];
 const scopes=[["圍牆與地坪探索","Walls and play surfaces"],["入口與外園改善","Gates and outdoor spaces"],["商圈入口意象","Market gateways"],["外牆與屋頂修繕","Facade and roof renovation"],["中庭展演空間","Courtyard performance space"]];
 const walking=p=>p.slug==='renwu'||p.slug==='laiyi';
-const walkUrl=p=>'./'+p.slug+'.html?v=17'+(lang?'&lang=en':'');
+const walkUrl=p=>'./'+p.slug+'.html?v=19'+(lang?'&lang=en':'');
 let stopReel=()=>{};
 function makeWalk(p){
  stopReel();
@@ -408,7 +408,17 @@ function show(id){
   $('#projectName').textContent=tr(p.title);
   $('.facts').textContent=facts(p);
   $('.description').textContent=tr(p.text);
-  $('.gallery').replaceChildren(...p.images.map(([key,zh,en],i)=>{
+  $('.siteOverview')?.remove();
+  const overview=p.images.find(([key])=>key===p.overview);
+  if(overview){
+    const [key,zh,en]=overview;
+    const [width,height]=key==='aerial'?[1920,1080]:[2000,1414];
+    const figure=studyPlate(key,tr([zh,en]),width,height,lang);
+    figure.className='siteOverview';
+    figure.querySelector('img').loading='eager';
+    $('.mediaPair').after(figure);
+  }
+  $('.gallery').replaceChildren(...p.images.filter(item=>item!==overview).map(([key,zh,en],i)=>{
     const figure=document.createElement('figure'), image=new Image(), label=document.createElement('figcaption');
     image.loading=i?'lazy':'eager';
     image.src=key==='screen'?'assets/screen.webp?v=17':src([key]); image.alt=label.textContent=(p.competition && !i ? tr(['提案合成圖 ｜ ','Design visualization · ']) : '')+tr([zh,en]);
@@ -422,7 +432,7 @@ function show(id){
       zoom.className='plateZoom';zoom.type='button';zoom.setAttribute('aria-label',tr(['放大查看','Enlarge '])+image.alt);
       zoom.append(image);
       zoom.onclick=()=>studyZoom(image.src,image.alt,lang);
-      go.href='./laiyi.html?v=17&panel=facade'+(lang?'&lang=en':'')+'#screen';
+      go.href='./laiyi.html?v=19&panel=facade'+(lang?'&lang=en':'')+'#screen';
       go.textContent=tr(['進入此處漫遊 ↗','View in 3D ↗']);
       go.style.cssText='padding:4px 0;border-bottom:1px solid #22242160;white-space:nowrap;color:#333b34';
       label.style.cssText='display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px 14px';
